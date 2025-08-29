@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Circular Timer</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+        }
+
+        canvas {
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .canvas-container {
+            position: relative;
+        }
+
+        #timerText {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .time {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .hours {
+            font-size: 18px;
+            color: #999;
+        }
+
+        .am-pm {
+            font-size: 16px;
+            position: absolute;
+        }
+
+        .am {
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .pm {
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="canvas-container">
+    <canvas id="timerCanvas" width="300" height="300"></canvas>
+    <div id="timerText">
+        <div class="time">05:30</div>
+        <div class="hours">Hours</div>
+        <div class="am-pm am">
+            <span class="icon">☀️</span> 10 AM
+        </div>
+        <div class="am-pm pm">
+            <span class="icon">🌙</span> 7 PM
+        </div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('timerCanvas');
+    const ctx = canvas.getContext('2d');
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = 120;
+
+    // Draw base circle
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#ddd';
+    ctx.stroke();
+
+    // Draw progress arc (from 10 AM to 7 PM)
+    const startAngle = Math.PI * 1.5; // Top middle (12 o'clock)
+    const endAngle = Math.PI * 2.5;   // 3/4 of a full circle
+
+    // Create gradient for the arc
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, '#ff7e5f'); // Orange for AM
+    gradient.addColorStop(1, '#5f7cff'); // Blue-purple for PM
+
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = gradient;
+    ctx.lineCap = 'round'; // Rounded ends of the arc
+    ctx.stroke();
+
+    // Add tick marks
+    const totalTicks = 24; // Representing 24 hours of the day
+    const smallRadius = radius - 15;
+    for (let i = 0; i < totalTicks; i++) {
+        const angle = (i / totalTicks) * (2 * Math.PI) + startAngle;
+        const tickXStart = centerX + smallRadius * Math.cos(angle);
+        const tickYStart = centerY + smallRadius * Math.sin(angle);
+        const tickXEnd = centerX + (smallRadius - 10) * Math.cos(angle);
+        const tickYEnd = centerY + (smallRadius - 10) * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(tickXStart, tickYStart);
+        ctx.lineTo(tickXEnd, tickYEnd);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#bbb';
+        ctx.stroke();
+    }
+</script>
+
+</body>
+</html>

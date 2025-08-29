@@ -1,0 +1,175 @@
+@media(max-width:1400px){
+
+}
+@media(max-width:1200px){
+  .price_btn .btn  {
+    padding: 15px 13px;
+  }
+  .price_block .value {
+    font-size: 18px;
+    line-height: 25px;
+}
+}
+@media(max-width:992px){
+    .top_header{
+        height: auto;
+        padding: 15px 20px 15px;
+    }
+    .right_wrapper {
+        padding: 20px 20px 20px;
+    }
+    .left{
+        left: -256px;
+        z-index: 100;
+    }
+    .left.show{
+        left: 0;
+    }
+    .right{
+        margin-left: 0;
+    }
+    .menu_btn{
+        display: inline-flex;
+        border: 0;
+        background-color: rgba(0, 70, 191, 1);
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        color: #fff;
+    }
+    .menu_btn.close_btn{
+        border-radius: 50%;
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        width: 25px;
+        height: 25px;
+        font-size: 17px;
+    }
+    .usr_name{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .price_block .value{
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 20px;
+    }
+    .btn{
+        padding: 10px;
+    }
+    .pricing h6{
+        padding: 10px 25px 10px 12px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24.2px;
+    }
+    ._card{
+        margin-bottom: 15px;
+    }
+}
+@media(max-width:768px){
+    .issues{
+        margin-top: 20px;
+        height: auto;
+    }
+    .top_header{
+        min-height: 70px;
+    }
+    #dynamicForm2 .row .col{
+        width: 100%;
+        flex: 1 0 100%;
+    }
+    #dynamicForm2 .row.gx-3.mt-3.my-3 .col{
+        margin-bottom: 10px;
+    }
+    .card_wrapper.row{
+        padding: 10px 0px;
+    }
+    .right_wrapper {
+        padding: 10px 10px 10px;
+    }
+    .card_wrapper{
+        padding: 10px;
+    }
+    .top_header {
+        padding: 15px 10px 15px;
+    }
+    button.btn-close.ms-0{
+        right: 3px;
+        top: 3px;
+    }
+    .col.d-flex.align-items-center.justify-content-end.gap-3{
+        margin: 10px 0;
+        justify-content: center !important;
+    }
+    .seprator{
+        margin: 10px 10px 23px;
+    }
+    .image_preview{
+        max-width: 100%;
+    }
+}
+@media(max-width:575px){
+    .payment_card_detail {
+        flex-direction: column;
+        align-items: start !important;
+    }
+    .d-flex.justify-content-between.mt-4.align-items-center{
+        gap: 10px;
+    }
+    h2 {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 24px;
+    }
+    .addmore{
+        padding: 14px 10px 14px 10px;
+        font-size: 14px;
+    }
+    .btn {
+        padding: 10px;
+        font-size: 14px;
+    }
+    .top_header .btn_block a i {
+        width: 25px;
+        height: 25px;
+        margin-right: 10px !important;
+    }
+    .tooltip{
+        width: 180px;
+    }
+     .row .col{
+        width: 100%;
+        flex: 1 0 100%;
+    }
+    .show_card{
+        padding: 15px;
+    }
+    .mt-5{
+        margin-top: 1rem !important;
+    }
+    p {
+        font-size: 14px;
+        color: #21272A;
+    }
+    .fa-solid.fa-arrow-right.ms-3{
+        margin-left: .5rem !important;
+    }
+    .price_block .value{
+        padding: 10px;
+    }
+    .delete_account{
+        padding: 10px;
+    }
+    .fa-solid.fa-check.me-3{
+        margin-left: .2rem !important;
+    }
+    .alert-success{
+        padding: 10px;
+        font-size: 14px;
+    }
+}

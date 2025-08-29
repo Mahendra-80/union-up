@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Bar Tabs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .tabs-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .tab-item {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+            flex: 1;
+            text-align: center;
+        }
+
+        .tab-item .circle {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: #ccc;
+            border: 2px solid #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-size: 14px;
+        }
+
+        .tab-item.active .circle,
+        .tab-item.completed .circle {
+            background-color: white;
+            border-color: green;
+            color: green;
+        }
+
+        .tab-item.active .circle:after,
+        .tab-item.completed .circle:after {
+            content: "✔";
+            color: green;
+            font-size: 14px;
+        }
+
+        .tab-item span {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .tab-item.active span,
+        .tab-item.completed span {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Gray background line */
+        .tabs-container:before {
+            content: '';
+            position: absolute;
+            top: 34px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #ccc;
+            z-index: 0;
+            width: 78%;
+            margin: auto;
+        }
+
+        /* Progress line (green line) */
+        .progress-line {
+            position: absolute;
+            top: 34px;
+            height: 2px;
+            background-color: green;
+            z-index: 1;
+            transition: width 0.4s ease;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background-color: white;
+            margin-top: 20px;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        .fill_line{
+            width: 78%;
+            position: absolute;
+            margin: auto;
+            top: 0;
+            margin: auto;
+            left: 0;
+            right: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tabs-container">
+       <div class="fill_line">
+        <div class="progress-line" style="width: 25% !important;"></div>
+       </div>
+        <div class="tab-item completed" data-step="1">
+            <div class="circle"></div>
+            <span>Details</span>
+        </div>
+        <div class="tab-item" data-step="2">
+            <div class="circle"></div>
+            <span>Settings</span>
+        </div>
+        <div class="tab-item" data-step="3">
+            <div class="circle"></div>
+            <span>Photo</span>
+        </div>
+        <div class="tab-item" data-step="4">
+            <div class="circle"></div>
+            <span>Cover Photo</span>
+        </div>
+        <div class="tab-item" data-step="5">
+            <div class="circle"></div>
+            <span>Invites</span>
+        </div>
+    </div>
+
+    <div class="tab-content active" id="content-1">Details Content</div>
+    <div class="tab-content" id="content-2">Settings Content</div>
+    <div class="tab-content" id="content-3">Photo Content</div>
+    <div class="tab-content" id="content-4">Cover Photo Content</div>
+    <div class="tab-content" id="content-5">Invites Content</div>
+    <script>
+        const tabs = document.querySelectorAll('.tab-item');
+        const contents = document.querySelectorAll('.tab-content');
+        const progressLine = document.querySelector('.progress-line');
+
+        // Set default progress to 25% on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            progressLine.style.width = '25%';
+            tabs[0].classList.add('active'); // Mark first tab as active
+            tabs.forEach((tab, index) => {
+                if (index < 1) {
+                    tab.classList.add('completed'); // Mark completed tabs
+                }
+            });
+        });
+
+        function updateProgress(step) {
+            const totalSteps = tabs.length;
+            let percentage;
+
+            // Ensure that the first tab click keeps progress at 25%
+            if (step === 1) {
+                percentage = 25;
+            } else {
+                percentage = ((step - 1) / (totalSteps - 1)) * 100;
+            }
+
+            // Update the progress line width to match up to the current step
+            progressLine.style.width = percentage + '%';
+        }
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                const step = index + 1;
+
+                // Remove active and completed classes from all tabs
+                tabs.forEach((t, idx) => {
+                    t.classList.remove('active');
+                    t.classList.remove('completed');
+                    
+                    // Mark completed steps
+                    if (idx < step) {
+                        t.classList.add('completed');
+                    }
+                });
+
+                // Set the clicked tab as active
+                tab.classList.add('active');
+
+                // Update the progress line
+                updateProgress(step);
+
+                // Show the corresponding content
+                contents.forEach((content, i) => {
+                    content.classList.remove('active');
+                    if (i + 1 === step) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Initialize progress line for the first step
+        updateProgress(1);
+    </script>
+    
+
+</body>
+</html>
